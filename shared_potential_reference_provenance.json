@@ -1,0 +1,40 @@
+{
+  "source": "c80b396b0ff6062d2cfc9dafed943cd21777f113",
+  "pull_request": "https://github.com/STEllAR-GROUP/octotiger/pull/521",
+  "merge": "9819b2862d6eb2e8dcd28ea3e4a3f4b00e874813",
+  "previous_testdata": "edc3af84ed275b8b3341a77805f374c9fd61d785",
+  "reason": "A shared gravitational potential ties each quadrature-point energy flux to its numerical mass flux. Both former stellar snapshots reproduce the flux used before #521.",
+  "build": {
+    "host": "MrCharlie",
+    "compiler": "GCC 13.3.0",
+    "build_type": "Release",
+    "HPX": "2.0.0",
+    "grid_dimension": 8,
+    "application_sha256": "0ad29a7fd806f6d99667895da7e8c200099b3add422377e726a39896b7bbd3e8"
+  },
+  "generation": "Use a clean CPU Release build of the source revision. Run each named CTest fixture in isolation and copy final.silo.data/0.silo from its working directory before fixture cleanup. The CTest definitions in that revision specify the complete hydro and gravity kernel overrides. The ordinary rotating-star run requires gen_rotating_star_init in its working directory.",
+  "rotating_star_bin_sha256": "daaf6087a6fe2d0440c255b2fa90b1d08c0fc6941db014a63a586a1731e4b477",
+  "files": {
+    "rotating_star_without_am.silo": {
+      "fixture": "test_problems.cpu.rotating_star_legacy",
+      "input": "test_problems/rotating_star/rotating_star.ini",
+      "bytes": 29575848,
+      "sha256": "d9241f1a0b3576b053b83607e3d0029f42fdb9b80a589e98057b043d69716680",
+      "previous_sha256": "2be3bea98450f3ed90f6f5075c6d2c7eff5faa67c46c3d67a961093446f3aef4"
+    },
+    "star_with_eos_ipr.silo": {
+      "fixture": "test_problems.cpu.star.eos_ipr.legacy",
+      "input": "test_problems/star/star.ini",
+      "bytes": 13865480,
+      "sha256": "68c34a9e62dcd2ff21afc0ff2f17f937ccadee0e9e73e17524c455f4945dae05",
+      "previous_sha256": "ce5be48fea85ec85eec405ae236ac2e14b86267ddecb887bd41014f6219d9d45"
+    }
+  },
+  "validation": {
+    "grid8_regular_rotating_and_ipr_ctest": "70/70",
+    "grid8_kokkos_rotating_ctest": "31/31",
+    "reference_comparison": "Registered Silo comparison with existing masks and tolerances",
+    "causal_control": "The first parent de83c674b passes the previous snapshots. The #521 merge reproduces all 111000 originally differing rotating-star rows and all 1097691 originally differing IPR-star rows reported on master."
+  },
+  "cold_white_dwarf": "See wd_equilibrium_provenance.json for the grid-8 cold equilibrium control and the reference math library."
+}
