@@ -1,135 +1,77 @@
 {
-  "schema_version": 2,
-  "generated_at_utc": "2026-12-08T19:45:40Z",
+  "schema_version": 4,
+  "generated_at_utc": "2026-12-16T22:10:08Z",
   "reference": {
     "path": "wd_equilibrium_1msun_grid8.silo",
-    "bytes": 66642200,
-    "sha256": "5b9b5e9a6bbb4f219f4b6adc517064f5e902998b4d96b3ee57bdf4772bb747aa",
+    "bytes": 66637376,
+    "sha256": "5da6fd16813351bc95e50ce288dbaa8a104c6000bcac2dd8cdacf3b1b2586186",
+    "previous_sha256": "5b9b5e9a6bbb4f219f4b6adc517064f5e902998b4d96b3ee57bdf4772bb747aa",
+    "leaves": 848,
+    "leaves_with_net_inflow": [
+      248,
+      0
+    ],
+    "checked_fields": [
+      "rho_1",
+      "egas",
+      "tau",
+      "sx",
+      "sy",
+      "sz",
+      "gx",
+      "gy",
+      "gz",
+      "pot"
+    ],
+    "field_values": 4341760,
+    "bitwise_differences_from_previous": 4013927,
+    "bitwise_differences_on_repeat": 0,
+    "browser_relative_tolerance": 1e-12,
+    "browser_old_field_diff_rows": 3451010,
+    "browser_new_field_diff_rows": 0,
     "copied_from": "final.silo.data/0.silo"
   },
   "source": {
     "repository": "https://github.com/STEllAR-GROUP/octotiger",
-    "commit": "c80b396b0ff6062d2cfc9dafed943cd21777f113",
-    "materialization": "Clean git archive.",
-    "change": "PR #521 uses one shared gravitational potential at each hydro face quadrature point.",
-    "merge_commit": "9819b2862d6eb2e8dcd28ea3e4a3f4b00e874813",
-    "first_parent": "de83c674b144269ef720718f20adbcd953a03829",
-    "inverse_control": "Apply the merge-to-first-parent diff to a separate archive of the same source commit.",
-    "inverse_patch_command": "git diff 9819b2862d6eb2e8dcd28ea3e4a3f4b00e874813 9819b2862d6eb2e8dcd28ea3e4a3f4b00e874813^1",
-    "inverse_patch_sha256": "cc7adb8e2151125c4460a87237966253269915f19f19e5aefd0a103a00f4a568"
+    "commit": "e6c93b2f2d10cf50814249141fab2eea43a0dc21",
+    "tree": "d8fdee0c7e2c195190cd82f114d8794330b0a9ef",
+    "tree_description": "December 15 combined tree before incorporating a8e6331f7 and 6cc35c54c for scalar WD rounding.",
+    "outflow": "09daf86fb94385bd6e528ba47406081104fdbe92",
+    "density_floor": "9c8d356bfa304c4111af90ced95e1d70cabcd796",
+    "reason": "A physical outflow face must not admit mass. After raising density, the WD energy bound includes cold, thermal and remaining kinetic energy. Both affect the atmosphere. This fixture also includes the combined AMR changes."
   },
   "previous_reference": {
-    "testdata_commit": "edc3af84ed275b8b3341a77805f374c9fd61d785",
-    "model_and_generation_history": "https://github.com/dmarce1/octotiger-testdata/blob/edc3af84ed275b8b3341a77805f374c9fd61d785/wd_equilibrium_provenance.json",
-    "sha256": "c2479bd3ead82f5a29c790509ecc635612b5ce87627b46e244a0264810dde885",
-    "octotiger_commit": "f274acf3339c2b81846b85ac58663cebf40c07d6"
-  },
-  "toolchain": {
-    "host": "MrCharlie, Intel Xeon Gold 5118, Ubuntu 24.04 x86-64",
-    "compiler": "GCC/G++ 13.3.0",
-    "cmake": "3.28.3",
-    "hpx": {
-      "version": "2.0.0",
-      "commit": "c8a2b59c1100ac975222927b2a85192f406e1ba2",
-      "apex": true
-    },
-    "boost": "1.83.0",
-    "silo": "4.12.1",
-    "hdf5": "1.10.10",
-    "Vc": "1.4.5",
-    "cppuddle": {
-      "tag": "v0.4.0",
-      "commit": "5d189e5b910d03901b358ffa5c2539e2e71edb06"
-    },
-    "kokkos_simd_commit": "c845b7d9d8da461457cc5aa88fdda5923773a4bf",
-    "sve_simd_commit": "a0582754c96f265b10e3c19d4fbd3e8d6debc321",
-    "python": "3.12.3",
-    "numpy": "1.26.4",
-    "reference_runtime": {
-      "package": "Ubuntu libc6:amd64 2.43-2ubuntu2.7, archived from the original Sagan environment",
-      "sha256": {
-        "ld-linux-x86-64.so.2": "c0b20d6e1ced12abfe0b1ef2b5b68017950beaaea3df69eb6949d73e0ecf7b40",
-        "libc.so.6": "9941dc28e68bc5fd788d9cd024c69e68c791d63799e7538a97b6040dd9f50fb6",
-        "libm.so.6": "37b9e6c977b2a0b02a110d93eb8f01b643c9848653f18bd51682c5279ac88f54"
-      },
-      "overlay": "Use the archived loader and place only the matching libc.so.6 and libm.so.6 in GLIBC_PAIR. The application, HPX and other libraries come from the native build."
-    },
-    "native_runtime": "Ubuntu libc6:amd64 2.39-0ubuntu8.12"
+    "testdata_commit": "a5ba1b693e9163e94639a5caa01b181c062fdfc4",
+    "sha256": "5b9b5e9a6bbb4f219f4b6adc517064f5e902998b4d96b3ee57bdf4772bb747aa"
   },
   "build": {
-    "layout": "SRC and BUILD are separate absolute directories for each revision. TESTDATA points to the matching testdata checkout. PREFIXES is the semicolon-separated CMake prefix path for HPX, Silo, CPPuddle and Vc. KOKKOS_SIMD and SVE_SIMD point to checkouts of the commits above.",
-    "apex_include_file": "Set APEX_CMAKE to a file containing the following CMake command.",
-    "apex_cmake": "set_property(SOURCE src/unitiger/hydro_impl/hydro_kernel_interface.cpp APPEND PROPERTY COMPILE_OPTIONS -include apex_api.hpp)",
-    "configure": "cmake -S \"$SRC\" -B \"$BUILD\" -G \"Unix Makefiles\" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc-13 -DCMAKE_CXX_COMPILER=g++-13 -DCMAKE_CXX_FLAGS=-march=native -DCMAKE_POLICY_DEFAULT_CMP0119=NEW -DCMAKE_PROJECT_INCLUDE=\"$APEX_CMAKE\" -DCMAKE_PREFIX_PATH=\"$PREFIXES\" -DFETCHCONTENT_SOURCE_DIR_KOKKOSSIMD=\"$KOKKOS_SIMD\" -DFETCHCONTENT_SOURCE_DIR_SVESIMD=\"$SVE_SIMD\" -DOCTOTIGER_TESTDATA_DIR=\"$TESTDATA\" -DOCTOTIGER_WITH_GRIDDIM=8 -DOCTOTIGER_WITH_CXX17=OFF -DOCTOTIGER_WITH_CXX20=ON -DOCTOTIGER_WITH_TESTS=ON -DOCTOTIGER_WITH_SCF_TESTS=ON -DOCTOTIGER_WITH_BLAST_TEST=ON -DOCTOTIGER_WITH_Vc=ON -DOCTOTIGER_WITH_FAST_FP_CONTRACT=OFF -DOCTOTIGER_WITH_CUDA=OFF -DOCTOTIGER_WITH_HIP=OFF -DOCTOTIGER_WITH_KOKKOS=OFF -DOCTOTIGER_WITH_RADIATION=OFF",
-    "compile": "cmake --build \"$BUILD\" -j8",
-    "numerical_flags": "-std=gnu++20 -O3 -DNDEBUG -march=native -fno-fast-math -ffp-contract=off",
-    "generated_binary_sha256": {
-      "octotiger": "0ad29a7fd806f6d99667895da7e8c200099b3add422377e726a39896b7bbd3e8",
-      "libhpx_octolib.so": "1572021d168de9c6189c302b7874024fd7ca8743f9e07054fd5300f296205df1",
-      "libhpx_optionslib.so": "6fa1a54196efc59a5f57485af9fd232e4d1e11be7a27aa2c0128c6421096d0df",
-      "libhpx_hydrolib.so": "7c56752519db9a307fe28a4a6b0d725589503332e8fc32dace9c93bf726aad3b"
-    }
+    "host": "MrCharlie",
+    "compiler": "GCC 13.3.0",
+    "cmake": "3.28.3",
+    "hpx": "2.0.0",
+    "silo": "4.12.1",
+    "numpy": "1.26.4",
+    "glibc": "2.39",
+    "type": "Release",
+    "cxx_standard": 20,
+    "cxx_flags": "-march=native",
+    "fast_fp_contract": false,
+    "grid_dimension": 8,
+    "max_number_fields": 15,
+    "radiation_build": true,
+    "theta_min": 0.34,
+    "executable_sha256": "779e64e3561387a285f926ad91439924f3bfcd1806fd13a29162bbc3f34cbd93"
   },
   "run": {
-    "configuration": "test_problems/wd_equilibrium/equilibrium.ini",
-    "configuration_sha256": "102ab48fd415070fdb2b32aa9a35f9fb9ca9b99a42a144a643290435143df277",
-    "model": "Cold, nonrotating white dwarf with unit code mass and radius. The target physical mass is 1.989e33 g and the radius is 556931449.2297934 cm.",
-    "geometry": "Grid8, levels 1 through 4, xscale 2.56, density-based refinement.",
-    "physics": "Legacy CPU hydro, monopole, multipole and AMR boundary kernels; gravity on, radiation off; stop_step=2 executes three timesteps.",
-    "ranks": 1,
-    "hpx_workers": 2,
-    "environment": {
-      "HPX_USE_GUARD_PAGES": "0",
-      "HPX_NUM_WORKER_THREADS": "2",
-      "OMP_NUM_THREADS": "1",
-      "OPENBLAS_NUM_THREADS": "1",
-      "MKL_NUM_THREADS": "1"
-    },
-    "working_directory": "Use a separate empty working directory for the inverse control, forward run and independent forward repeat.",
-    "command": "\"$ARCHIVED_LOADER\" --library-path \"$GLIBC_PAIR\" \"$BUILD/octotiger\" --hpx:threads=2 --hpx:bind=none --hpx:localities=1 --config_file=\"$SRC/test_problems/wd_equilibrium/equilibrium.ini\""
+    "input": "test_problems/wd_equilibrium/equilibrium.ini",
+    "input_sha256": "102ab48fd415070fdb2b32aa9a35f9fb9ca9b99a42a144a643290435143df277",
+    "command": "taskset -c 22,23 $BUILD/octotiger --hpx:use-process-mask --hpx:bind=scatter --hpx:localities=1 --hpx:threads=2 --config_file=$SOURCE/test_problems/wd_equilibrium/equilibrium.ini",
+    "directory": "Empty working directory",
+    "validation_command": "ctest --test-dir \"$BUILD\" -j1 --no-tests=error -R wd_equilibrium"
   },
   "validation": {
-    "silo": {
-      "command": "browser --proper-exit-code -e diff -q -x 1.0 -R 1.0e-12 -E idle_rate,locality,/_hdf5libinfo,/_silolibinfo \"$REFERENCE\" \"$OUTPUT\"",
-      "fail_regular_expression": "[.]vals|appears only in file",
-      "criteria": "The process must exit zero and its output must not match the failure expression. The archived initial and predecessor final comparisons use the previous generation. The independent forward repeat and native forward comparisons use this reference.",
-      "results": {
-        "initial_before_vs_archived": {
-          "pass": true,
-          "reported_field_values": 0,
-          "missing_objects": 0
-        },
-        "initial_after_vs_archived": {
-          "pass": true,
-          "reported_field_values": 0,
-          "missing_objects": 0
-        },
-        "final_before_vs_old_reference": {
-          "pass": true,
-          "reported_field_values": 0,
-          "missing_objects": 0
-        },
-        "final_after_vs_old_reference": {
-          "pass": false,
-          "reported_field_values": 5311344,
-          "missing_objects": 0
-        },
-        "independent_final_after_vs_proposed": {
-          "pass": true,
-          "reported_field_values": 0,
-          "missing_objects": 0
-        },
-        "native_final_after_vs_proposed": {
-          "pass": false,
-          "reported_field_values": 472526,
-          "missing_objects": 0
-        }
-      }
-    },
     "physical": {
-      "command": "python3 \"$SRC/test_problems/wd_equilibrium/validate.py\" --initial X.0.silo --final final.silo --silo-library \"$SILO_LIBRARY\" --output metrics.json",
-      "inverse_checks_passed": 10,
-      "forward_checks": {
+      "checks": {
         "com_preserved": true,
         "density_amr_has_coarser_leaves": true,
         "evolved_from_zero_time": true,
@@ -141,28 +83,20 @@
         "one_solar_mass": true,
         "positive_effective_thermodynamics": true
       },
-      "tolerances": {
-        "com_drift_over_radius": 1e-06,
-        "density_relative_l1_drift": 0.01,
-        "dual_energy_switch": 0.001,
-        "mass_relative_drift": 1e-07,
-        "mass_relative_error": 0.003,
-        "rms_velocity_over_dynamical": 0.02
-      },
-      "forward_metrics": {
+      "metrics": {
         "coarsest_dx_cm": 89109031.87676692,
-        "com_relative_drift": 1.504321255304167e-17,
-        "density_relative_l1_drift": 0.0006972219888249645,
+        "com_relative_drift": 2.0417276658859173e-17,
+        "density_relative_l1_drift": 0.0006972219888244447,
         "diameter_in_finest_cells": 50.000000000000014,
         "dynamical_velocity_cm_s": 488161742.33015984,
         "expected_mass_g": 1.989e+33,
         "final_com_cm": [
-          -2.0665430226300504e-08,
-          -6.685874484979575e-09,
-          -3.5860599510344994e-08
+          -1.154832865587381e-08,
+          -1.8234203140853384e-09,
+          -4.011524690987744e-08
         ],
-        "final_com_speed_cm_s": 4.848875769865133e-10,
-        "final_rms_velocity_over_dynamical": 0.0011483887771078394,
+        "final_com_speed_cm_s": 5.548257847551075e-10,
+        "final_rms_velocity_over_dynamical": 0.001148388777153199,
         "final_time_s": 0.061290969076440126,
         "finest_dx_cm": 22277257.96919173,
         "initial_com_cm": [
@@ -180,34 +114,50 @@
           "1": 392,
           "2": 8
         },
-        "mass_final_g": 1.9889969585334724e+33,
+        "mass_final_g": 1.9889969585334727e+33,
         "mass_initial_g": 1.9889969585295654e+33,
-        "mass_relative_drift": 1.964206575166827e-12,
+        "mass_relative_drift": 1.964428619771752e-12,
         "radius_cm": 556931449.2297934
       },
-      "forward_thermodynamics": {
-        "dual_energy_fallback_cells": 181712,
-        "minimum_effective_pressure_erg_cm3": 39504411.412969664,
-        "minimum_effective_thermal_energy_erg_cm3": 2.743828961968849e-26,
-        "minimum_egas_erg_cm3": -1.758351002004097e+18,
-        "negative_egas_cells": 26800,
-        "negative_egas_integral_erg": 5.118351726562974e+43,
-        "negative_egas_mass_fraction": 1.896511768450756e-05,
-        "negative_egas_over_binding_scale": 1.0798610156404515e-07
+      "passed": true,
+      "scope": "Three-step physical sanity checks with dual-energy pressure recovery. Negative conserved gas energy is diagnostic, not a thermodynamic failure. No exact discrete equilibrium or long-run stability claim.",
+      "thermodynamics": {
+        "final": {
+          "dual_energy_fallback_cells": 166040,
+          "minimum_effective_pressure_erg_cm3": 39504411.412969664,
+          "minimum_effective_thermal_energy_erg_cm3": 2.743828961968849e-26,
+          "minimum_egas_erg_cm3": -1.7583510010243254e+18,
+          "negative_egas_cells": 24688,
+          "negative_egas_integral_erg": 5.118351552076612e+43,
+          "negative_egas_mass_fraction": 1.896510416286728e-05,
+          "negative_egas_over_binding_scale": 1.07986097882762e-07
+        },
+        "initial": {
+          "dual_energy_fallback_cells": 434176,
+          "minimum_effective_pressure_erg_cm3": 39504411.412969664,
+          "minimum_effective_thermal_energy_erg_cm3": 0.0,
+          "minimum_egas_erg_cm3": 59256631.94803639,
+          "negative_egas_cells": 0,
+          "negative_egas_integral_erg": 0.0,
+          "negative_egas_mass_fraction": 0.0,
+          "negative_egas_over_binding_scale": 0.0
+        }
+      },
+      "tolerances": {
+        "com_drift_over_radius": 1e-06,
+        "density_relative_l1_drift": 0.01,
+        "dual_energy_switch": 0.001,
+        "mass_relative_drift": 1e-07,
+        "mass_relative_error": 0.003,
+        "rms_velocity_over_dynamical": 0.02
       }
+    },
+    "independent_physics_metrics_identical": true,
+    "bitwise_differences_to_archived_glibc_243_run": 0,
+    "paired_control_differences": {
+      "outflow": 3823912,
+      "density_floor": 3997088
     }
   },
-  "native_math_difference": {
-    "source": "src/problem.cpp (star initializer), octotiger/roe.hpp (ztwd_energy and ztwd_pressure)",
-    "cause": "The two libm implementations return different double-precision asinh results for the same arguments. The five sampled cells differ by one ULP, and cancellation in the cold degeneracy pressure amplifies the difference before the first hydro step.",
-    "inverse_control_at_time_zero": {
-      "leaf_blocks": 848,
-      "cells_per_field": 434176,
-      "gas_energy_cells_different_in_double_precision": 10166,
-      "gas_energy_cells_reported_by_browser": 320,
-      "other_physical_fields_different_in_double_precision": 0,
-      "cells_reproduced_by_substituting_only_archived_asinh": 10166
-    },
-    "forward_native_vs_reference": "The native glibc 2.39 forward run still produces 472526 reported field differences. The reference uses glibc 2.43 to isolate the effect of PR #521."
-  }
+  "evidence": "test_problems/stellar_references.md in the matching Octo-Tiger checkout"
 }

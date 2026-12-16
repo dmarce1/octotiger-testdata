@@ -1,0 +1,33 @@
+{
+  "file": "star_with_eos_ipr.silo",
+  "bytes": 13869728,
+  "sha256": "3603e90c1513bf9cbabba12b4542fa717fe68bb7a58b99ec22a5fddcec98f9a9",
+  "source": "503cb23faf755a9b2275e25dfbc18d1dc73d7ec8",
+  "fixture": "test_problems.cpu.star.eos_ipr.legacy",
+  "input": "test_problems/star/star.ini",
+  "input_sha256": "90baf9d3a34073dd13127929c6146c85881d574905d8c8d33ee6c93d46764862",
+  "previous_testdata": "edc3af84ed275b8b3341a77805f374c9fd61d785",
+  "previous_sha256": "ce5be48fea85ec85eec405ae236ac2e14b86267ddecb887bd41014f6219d9d45",
+  "shared_potential_merge": "9819b2862d6eb2e8dcd28ea3e4a3f4b00e874813",
+  "outflow_fix": "09daf86fb94385bd6e528ba47406081104fdbe92",
+  "reason": "The shared face potential ties gravitational energy transport to mass flux. Enforcing the outflow condition on the computed face flux then eliminates inward mass transport at the boundary. Both changes alter the final IPR star.",
+  "build": {
+    "host": "MrCharlie",
+    "compiler": "GCC 13.3.0",
+    "build_type": "Release",
+    "cxx_flags": "-march=native",
+    "hpx": "2.0.0",
+    "glibc": "2.43",
+    "grid_dimension": 8,
+    "fast_fp_contract": false,
+    "executable_revision": "4ac3f91b47d63547e703907b71f9a70233d95ba4",
+    "note": "The executable predates the source revision by a rotating-star reference and documentation commit. The solver and IPR inputs are identical."
+  },
+  "generation": "Run from an empty directory using the source and build directories in SOURCE and BUILD. Copy final.silo.data/0.silo unchanged.",
+  "command": "$BUILD/octotiger --hpx:threads=3 --hpx:bind=scatter --hpx:use-process-mask --hpx:localities=1 --config_file=$SOURCE/test_problems/star/star.ini --disable_diagnostics=on --monopole_host_kernel_type=LEGACY --multipole_host_kernel_type=LEGACY --monopole_device_kernel_type=OFF --multipole_device_kernel_type=OFF --hydro_device_kernel_type=OFF --hydro_host_kernel_type=LEGACY --amr_boundary_kernel_type=AMR_LEGACY",
+  "step_11": {
+    "ul": "1.631183e-02",
+    "vl": "4.069777e-02"
+  },
+  "evidence": "test_problems/star/ipr_reference.md in the Octo-Tiger repository"
+}

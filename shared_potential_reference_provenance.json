@@ -36,5 +36,6 @@
     "reference_comparison": "Registered Silo comparison with existing masks and tolerances",
     "causal_control": "The first parent de83c674b passes the previous snapshots. The #521 merge reproduces all 111000 originally differing rotating-star rows and all 1097691 originally differing IPR-star rows reported on master."
   },
-  "cold_white_dwarf": "See wd_equilibrium_provenance.json for the grid-8 cold equilibrium control and the reference math library."
+  "cold_white_dwarf": "See wd_equilibrium_provenance.json for the grid-8 cold equilibrium control and the reference math library.",
+  "scope": "Historical #526 data at a5ba1b693e9163e94639a5caa01b181c062fdfc4. See stellar_outflow_provenance.json for the combined grid-8 snapshots."
 }
