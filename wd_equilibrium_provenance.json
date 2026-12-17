@@ -1,0 +1,163 @@
+{
+  "schema_version": 4,
+  "generated_at_utc": "2026-12-16T22:10:08Z",
+  "reference": {
+    "path": "wd_equilibrium_1msun_grid8.silo",
+    "bytes": 66637376,
+    "sha256": "5da6fd16813351bc95e50ce288dbaa8a104c6000bcac2dd8cdacf3b1b2586186",
+    "previous_sha256": "5b9b5e9a6bbb4f219f4b6adc517064f5e902998b4d96b3ee57bdf4772bb747aa",
+    "leaves": 848,
+    "leaves_with_net_inflow": [
+      248,
+      0
+    ],
+    "checked_fields": [
+      "rho_1",
+      "egas",
+      "tau",
+      "sx",
+      "sy",
+      "sz",
+      "gx",
+      "gy",
+      "gz",
+      "pot"
+    ],
+    "field_values": 4341760,
+    "bitwise_differences_from_previous": 4013927,
+    "bitwise_differences_on_repeat": 0,
+    "browser_relative_tolerance": 1e-12,
+    "browser_old_field_diff_rows": 3451010,
+    "browser_new_field_diff_rows": 0,
+    "copied_from": "final.silo.data/0.silo"
+  },
+  "source": {
+    "repository": "https://github.com/STEllAR-GROUP/octotiger",
+    "commit": "e6c93b2f2d10cf50814249141fab2eea43a0dc21",
+    "tree": "d8fdee0c7e2c195190cd82f114d8794330b0a9ef",
+    "tree_description": "December 15 combined tree before incorporating a8e6331f7 and 6cc35c54c for scalar WD rounding.",
+    "outflow": "09daf86fb94385bd6e528ba47406081104fdbe92",
+    "density_floor": "9c8d356bfa304c4111af90ced95e1d70cabcd796",
+    "reason": "A physical outflow face must not admit mass. After raising density, the WD energy bound includes cold, thermal and remaining kinetic energy. Both affect the atmosphere. This fixture also includes the combined AMR changes."
+  },
+  "previous_reference": {
+    "testdata_commit": "a5ba1b693e9163e94639a5caa01b181c062fdfc4",
+    "sha256": "5b9b5e9a6bbb4f219f4b6adc517064f5e902998b4d96b3ee57bdf4772bb747aa"
+  },
+  "build": {
+    "host": "MrCharlie",
+    "compiler": "GCC 13.3.0",
+    "cmake": "3.28.3",
+    "hpx": "2.0.0",
+    "silo": "4.12.1",
+    "numpy": "1.26.4",
+    "glibc": "2.39",
+    "type": "Release",
+    "cxx_standard": 20,
+    "cxx_flags": "-march=native",
+    "fast_fp_contract": false,
+    "grid_dimension": 8,
+    "max_number_fields": 15,
+    "radiation_build": true,
+    "theta_min": 0.34,
+    "executable_sha256": "779e64e3561387a285f926ad91439924f3bfcd1806fd13a29162bbc3f34cbd93"
+  },
+  "run": {
+    "input": "test_problems/wd_equilibrium/equilibrium.ini",
+    "input_sha256": "102ab48fd415070fdb2b32aa9a35f9fb9ca9b99a42a144a643290435143df277",
+    "command": "taskset -c 22,23 $BUILD/octotiger --hpx:use-process-mask --hpx:bind=scatter --hpx:localities=1 --hpx:threads=2 --config_file=$SOURCE/test_problems/wd_equilibrium/equilibrium.ini",
+    "directory": "Empty working directory",
+    "validation_command": "ctest --test-dir \"$BUILD\" -j1 --no-tests=error -R wd_equilibrium"
+  },
+  "validation": {
+    "physical": {
+      "checks": {
+        "com_preserved": true,
+        "density_amr_has_coarser_leaves": true,
+        "evolved_from_zero_time": true,
+        "fifty_finest_cells_across_diameter": true,
+        "initial_momenta_zero": true,
+        "limited_density_drift": true,
+        "limited_velocity_growth": true,
+        "mass_conserved": true,
+        "one_solar_mass": true,
+        "positive_effective_thermodynamics": true
+      },
+      "metrics": {
+        "coarsest_dx_cm": 89109031.87676692,
+        "com_relative_drift": 2.0417276658859173e-17,
+        "density_relative_l1_drift": 0.0006972219888244447,
+        "diameter_in_finest_cells": 50.000000000000014,
+        "dynamical_velocity_cm_s": 488161742.33015984,
+        "expected_mass_g": 1.989e+33,
+        "final_com_cm": [
+          -1.154832865587381e-08,
+          -1.8234203140853384e-09,
+          -4.011524690987744e-08
+        ],
+        "final_com_speed_cm_s": 5.548257847551075e-10,
+        "final_rms_velocity_over_dynamical": 0.001148388777153199,
+        "final_time_s": 0.061290969076440126,
+        "finest_dx_cm": 22277257.96919173,
+        "initial_com_cm": [
+          -1.5195169284074335e-08,
+          -4.862454170903788e-09,
+          -2.9782531796785698e-08
+        ],
+        "initial_com_speed_cm_s": 0.0,
+        "initial_mass_relative_error": 1.5291455176535962e-06,
+        "initial_rms_velocity_over_dynamical": 0.0,
+        "initial_time_s": 0.0,
+        "leaf_blocks": 848,
+        "leaf_blocks_by_levels_below_finest": {
+          "0": 448,
+          "1": 392,
+          "2": 8
+        },
+        "mass_final_g": 1.9889969585334727e+33,
+        "mass_initial_g": 1.9889969585295654e+33,
+        "mass_relative_drift": 1.964428619771752e-12,
+        "radius_cm": 556931449.2297934
+      },
+      "passed": true,
+      "scope": "Three-step physical sanity checks with dual-energy pressure recovery. Negative conserved gas energy is diagnostic, not a thermodynamic failure. No exact discrete equilibrium or long-run stability claim.",
+      "thermodynamics": {
+        "final": {
+          "dual_energy_fallback_cells": 166040,
+          "minimum_effective_pressure_erg_cm3": 39504411.412969664,
+          "minimum_effective_thermal_energy_erg_cm3": 2.743828961968849e-26,
+          "minimum_egas_erg_cm3": -1.7583510010243254e+18,
+          "negative_egas_cells": 24688,
+          "negative_egas_integral_erg": 5.118351552076612e+43,
+          "negative_egas_mass_fraction": 1.896510416286728e-05,
+          "negative_egas_over_binding_scale": 1.07986097882762e-07
+        },
+        "initial": {
+          "dual_energy_fallback_cells": 434176,
+          "minimum_effective_pressure_erg_cm3": 39504411.412969664,
+          "minimum_effective_thermal_energy_erg_cm3": 0.0,
+          "minimum_egas_erg_cm3": 59256631.94803639,
+          "negative_egas_cells": 0,
+          "negative_egas_integral_erg": 0.0,
+          "negative_egas_mass_fraction": 0.0,
+          "negative_egas_over_binding_scale": 0.0
+        }
+      },
+      "tolerances": {
+        "com_drift_over_radius": 1e-06,
+        "density_relative_l1_drift": 0.01,
+        "dual_energy_switch": 0.001,
+        "mass_relative_drift": 1e-07,
+        "mass_relative_error": 0.003,
+        "rms_velocity_over_dynamical": 0.02
+      }
+    },
+    "independent_physics_metrics_identical": true,
+    "bitwise_differences_to_archived_glibc_243_run": 0,
+    "paired_control_differences": {
+      "outflow": 3823912,
+      "density_floor": 3997088
+    }
+  },
+  "evidence": "test_problems/stellar_references.md in the matching Octo-Tiger checkout"
+}

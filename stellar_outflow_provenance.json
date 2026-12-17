@@ -1,0 +1,98 @@
+{
+  "source": "e6c93b2f2d10cf50814249141fab2eea43a0dc21",
+  "combined_source_tree": "d8fdee0c7e2c195190cd82f114d8794330b0a9ef",
+  "previous_testdata": "a5ba1b693e9163e94639a5caa01b181c062fdfc4",
+  "outflow_fix": "09daf86fb94385bd6e528ba47406081104fdbe92",
+  "build": {
+    "host": "MrCharlie",
+    "compiler": "GCC 13.3.0",
+    "cmake": "3.28.3",
+    "hpx": "2.0.0",
+    "silo": "4.12.1",
+    "numpy": "1.26.4",
+    "glibc": "2.39",
+    "type": "Release",
+    "cxx_standard": 20,
+    "cxx_flags": "-march=native",
+    "fast_fp_contract": false,
+    "grid_dimension": 8,
+    "max_number_fields": 15,
+    "radiation_build": true,
+    "theta_min": 0.34,
+    "executable_sha256": "779e64e3561387a285f926ad91439924f3bfcd1806fd13a29162bbc3f34cbd93"
+  },
+  "evidence": "test_problems/stellar_references.md in the matching Octo-Tiger checkout",
+  "reason": "Clipping ghost velocity allowed inward Riemann mass flux. The combined solver enforces outflow at physical faces. The previous rotating-star file passed the field tolerance but recorded net inflow on 128 leaves. The IPR case changed its limiting face and final fields.",
+  "method": "Run each case in an empty directory. Use final.silo.data/0.silo. Inflow counts give the old and updated number of leaves with negative summed species outflow. Field comparisons pair leaf IDs and verify coordinates and 512 finite doubles per field per leaf.",
+  "files": [
+    {
+      "path": "rotating_star_without_am.silo",
+      "bytes": 29573232,
+      "sha256": "6dd8d88e5e6adf5429418c48ad1683ccf1428b1f333adf73aa90344b50e67256",
+      "previous_sha256": "d9241f1a0b3576b053b83607e3d0029f42fdb9b80a589e98057b043d69716680",
+      "leaves": 288,
+      "leaves_with_net_inflow": [
+        128,
+        0
+      ],
+      "checked_fields": [
+        "rho_1",
+        "egas",
+        "tau",
+        "sx",
+        "sy",
+        "sz",
+        "gx",
+        "gy",
+        "gz",
+        "pot",
+        "rho_2",
+        "rho_3",
+        "rho_4",
+        "rho_5"
+      ],
+      "field_values": 2064384,
+      "bitwise_differences_from_previous": 1612311,
+      "bitwise_differences_on_repeat": 0,
+      "browser_relative_tolerance": 1e-12,
+      "browser_old_field_diff_rows": 0,
+      "browser_new_field_diff_rows": 0,
+      "seed_command": "$BUILD/tools/gen_rotating_star_init",
+      "seed_sha256": "daaf6087a6fe2d0440c255b2fa90b1d08c0fc6941db014a63a586a1731e4b477",
+      "command": "taskset -c 12-15 $BUILD/octotiger --hpx:use-process-mask --hpx:bind=scatter --hpx:localities=1 --hpx:threads=4 --config_file=$SOURCE/test_problems/rotating_star/rotating_star.ini --monopole_host_kernel_type=LEGACY --multipole_host_kernel_type=LEGACY --monopole_device_kernel_type=OFF --multipole_device_kernel_type=OFF --hydro_device_kernel_type=OFF --hydro_host_kernel_type=LEGACY"
+    },
+    {
+      "path": "star_with_eos_ipr.silo",
+      "bytes": 13869728,
+      "sha256": "3603e90c1513bf9cbabba12b4542fa717fe68bb7a58b99ec22a5fddcec98f9a9",
+      "previous_sha256": "68c34a9e62dcd2ff21afc0ff2f17f937ccadee0e9e73e17524c455f4945dae05",
+      "leaves": 176,
+      "leaves_with_net_inflow": [
+        56,
+        0
+      ],
+      "checked_fields": [
+        "rho_1",
+        "egas",
+        "tau",
+        "sx",
+        "sy",
+        "sz",
+        "gx",
+        "gy",
+        "gz",
+        "pot"
+      ],
+      "field_values": 901120,
+      "bitwise_differences_from_previous": 853499,
+      "bitwise_differences_on_repeat": 0,
+      "browser_relative_tolerance": 1e-11,
+      "browser_old_field_diff_rows": 190184,
+      "browser_new_field_diff_rows": 0,
+      "reused_from": "7f674e3841113ba23a750c5c66f2adf651b8785c",
+      "original_generation": "ipr_star_reference_provenance.json",
+      "verification_command": "taskset -c 8-11 $BUILD/octotiger --hpx:use-process-mask --hpx:bind=scatter --hpx:localities=1 --hpx:threads=4 --config_file=$SOURCE/test_problems/star/star.ini --disable_diagnostics=on --monopole_host_kernel_type=LEGACY --multipole_host_kernel_type=LEGACY --monopole_device_kernel_type=OFF --multipole_device_kernel_type=OFF --hydro_device_kernel_type=OFF --hydro_host_kernel_type=LEGACY --amr_boundary_kernel_type=AMR_LEGACY"
+    }
+  ],
+  "cold_star": "wd_equilibrium_provenance.json"
+}
